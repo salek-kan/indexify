@@ -45,12 +45,13 @@
     "utc_offset_hours": -5.0,
     "open_time": "09:30",
     "close_time": "16:00",
-    "pre_open_minutes": 5,
-    "post_close_minutes": 10,
+    "pre_open_minutes": 0,
+    "post_close_minutes": 0,
     "trading_days": [0, 1, 2, 3, 4],
+    "holidays": [],
     "always_open": false,
     "poll_interval_sec": 15.0,
-    "off_hours_check_sec": 60.0
+    "off_hours_check_sec": 0.0
   },
   "notify": {
     "channels": ["console"],

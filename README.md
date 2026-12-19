@@ -1,4 +1,4 @@
-# Indexify — Global Index & IPO Exit Watcher (Termux-Ready)
+# Indexify a Global Index & IPO Exit Watcher (Termux-Ready)
 
 **Indexify** is a fast, pure-Python-stdlib market watcher built to run on
 **Android via Termux** (inside `tmux` with a wake-lock) or on any desktop/server.
@@ -48,7 +48,7 @@ levels, and alert channels are **configurable inputs** — nothing is hardcoded.
 python watch.py init --out profiles/my_watec.json
 ```
 
-### Option B: Copy & Edit the WATEC Preset
+### Option B: Copy & Edit the Preset (defeault WATEC)
 ```bash
 cp profiles/watec_wtc.json profiles/my_watec.json
 nano profiles/my_watec.json
@@ -76,7 +76,7 @@ You can also pass percentage rungs relative to `entry_price`:
 
 ### Setting Up Push Alerts on Android
 
-#### `ntfy.sh` (Recommended — Zero Bot Setup)
+#### `ntfy.sh` (Recommended: Zero Bot Setup)
 1. Install the **ntfy** Android app (Google Play or F-Droid).
 2. Subscribe to a **hard-to-guess private topic name** (e.g. `wtc-exit-9f4a2c8e`).
 3. Export `INDEXIFY_NTFY_TOPIC="wtc-exit-9f4a2c8e"` (or place it in your local
@@ -138,18 +138,24 @@ rm -f state/sim_test.json
 
 ### Exchange Schedule Guide
 
-| Market | Profile Example | Exchange Hours (Local) | Active Polling Window (Default) |
+| Market | Profile Example | Working Hours (Local) | Off-Hours Behavior |
 | :--- | :--- | :--- | :--- |
-| **Casablanca Stock Exchange (CSE)** | `profiles/watec_wtc.json`, `profiles/cse_masi.json` | **Mon–Fri, 09:00–15:30** `Africa/Casablanca` | **08:55–15:40** (5m pre-open, 10m post-close) |
-| **Euronext Paris (CAC 40)** | `profiles/global_cac40.json` | **Mon–Fri, 09:00–17:30** `Europe/Paris` | **08:55–17:40** |
-| **US Equities / S&P 500** | `profiles/global_sp500.json` | **Mon–Fri, 09:30–16:00** `America/New_York` | **09:25–16:10** |
+| **Casablanca Stock Exchange (CSE)** | `profiles/watec_wtc.json`, `profiles/cse_masi.json` | **Mon–Fri, 09:00–15:30** `Africa/Casablanca` | **Zero API calls**; sleeps straight until next open |
+| **Euronext Paris (CAC 40)** | `profiles/global_cac40.json` | **Mon–Fri, 09:00–17:30** `Europe/Paris` | **Zero API calls**; sleeps straight until next open |
+| **US Equities / S&P 500** | `profiles/global_sp500.json` | **Mon–Fri, 09:30–16:00** `America/New_York` | **Zero API calls**; sleeps straight until next open |
 | **24/7 Testing or Crypto** | Any profile + `--always-open` | **Always Active** | Continuous |
+
+* **No weekends, no closing hours, no 60s wake-up spam:** Outside working hours
+  (nights, weekends, closing bell at `15:30`, and any dates listed in
+  `schedule.holidays`), `--continuous` logs one `[sleep]` line with the exact
+  next open timestamp and sleeps straight until the opening bell with **zero API
+  requests**.
 
 ### Recommended WATEC IPO Timeline
 * **Evening of Dec 23, 2026 (or anytime beforehand):** Start the watcher in
-  `--continuous` mode inside Termux `tmux`. It sleeps overnight with minimal
-  battery/data usage and wakes up automatically at **08:55 Casablanca time on
-  Dec 24, 2026**.
+  `--continuous` mode inside Termux `tmux`. It sleeps silently overnight and
+  over weekends with zero API calls and wakes up automatically at **09:00
+  Casablanca time on Dec 24, 2026**.
 * **Sessions 1–5 (Dec 24 – Dec 30, 2026):** Keep `daily_limit_pct` at `20.0`
   (CSE IPO ±20% static ceiling rule).
 * **Session 6+:** Change `daily_limit_pct` to `10.0` (standard CSE daily limit)

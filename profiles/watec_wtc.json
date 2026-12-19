@@ -70,12 +70,13 @@
     "utc_offset_hours": 1.0,
     "open_time": "09:00",
     "close_time": "15:30",
-    "pre_open_minutes": 5,
-    "post_close_minutes": 10,
+    "pre_open_minutes": 0,
+    "post_close_minutes": 0,
     "trading_days": [0, 1, 2, 3, 4],
+    "holidays": [],
     "always_open": false,
     "poll_interval_sec": 10.0,
-    "off_hours_check_sec": 60.0
+    "off_hours_check_sec": 0.0
   },
   "notify": {
     "channels": ["console"],

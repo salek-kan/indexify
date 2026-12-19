@@ -138,24 +138,26 @@ class ScheduleConfig:
 		utc_offset_hours: Fallback UTC offset if no tzdata.
 		open_time: Market open time in HH:MM format.
 		close_time: Market close time in HH:MM format.
-		pre_open_minutes: Minutes before open to begin polling.
-		post_close_minutes: Minutes after close to continue polling.
+		pre_open_minutes: Minutes before open to start polling.
+		post_close_minutes: Minutes after close to keep polling.
 		trading_days: Weekday indices (0=Mon through 6=Sun).
-		always_open: If True, poll continuously regardless of schedule.
+		holidays: ISO dates (YYYY-MM-DD) when exchange is closed.
+		always_open: If True, poll continuously without schedule.
 		poll_interval_sec: Delay in seconds between active polls.
-		off_hours_check_sec: Sleep chunk when market closed.
+		off_hours_check_sec: Optional max sleep cap (0=until open).
 	"""
 
 	timezone: str = "Africa/Casablanca"
 	utc_offset_hours: float = 1.0
 	open_time: str = "09:00"
 	close_time: str = "15:30"
-	pre_open_minutes: int = 5
-	post_close_minutes: int = 10
+	pre_open_minutes: int = 0
+	post_close_minutes: int = 0
 	trading_days: tuple[int, ...] = (0, 1, 2, 3, 4)
+	holidays: tuple[str, ...] = ()
 	always_open: bool = False
 	poll_interval_sec: float = 15.0
-	off_hours_check_sec: float = 60.0
+	off_hours_check_sec: float = 0.0
 
 
 @dataclass(frozen=True)

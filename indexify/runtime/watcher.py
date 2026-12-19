@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import datetime
 import signal
+import threading
 import time
 
 from indexify.engine.gradient import evaluate_gradient
@@ -31,18 +33,17 @@ from indexify.state.store import (
 	save_state,
 )
 
-_STOP_REQUESTED = False
+_STOP_EVENT = threading.Event()
 
 
 def _on_stop_signal(_signum: int, _frame: object) -> None:
-	"""Mark the global stop flag on SIGINT or SIGTERM.
+	"""Wake and stop the watcher loop on SIGINT or SIGTERM.
 
 	Args:
 		_signum: POSIX signal number.
 		_frame: Interrupted stack frame.
 	"""
-	global _STOP_REQUESTED
-	_STOP_REQUESTED = True
+	_STOP_EVENT.set()
 
 
 def evaluate_live_quote(
@@ -195,8 +196,7 @@ def run_watch_loop(
 		continuous: Sleep through off-hours and stay running 24/7.
 		max_polls: Optional poll limit for testing (0 = unlimited).
 	"""
-	global _STOP_REQUESTED
-	_STOP_REQUESTED = False
+	_STOP_EVENT.clear()
 	signal.signal(signal.SIGINT, _on_stop_signal)
 	if hasattr(signal, "SIGTERM"):
 		signal.signal(signal.SIGTERM, _on_stop_signal)
@@ -204,29 +204,39 @@ def run_watch_loop(
 		profile.state_path, profile.profile_name, profile.symbol
 	)
 	polls = 0
-	while not _STOP_REQUESTED:
+	sleeping = False
+	while not _STOP_EVENT.is_set():
 		if not is_market_active(profile.schedule):
 			wait_s = seconds_until_open(profile.schedule)
 			hrs = wait_s / 3600.0
 			tz_name = profile.schedule.timezone
+			next_dt = exchange_now(profile.schedule) + (
+				datetime.timedelta(seconds=wait_s)
+			)
+			wake_txt = next_dt.strftime("%a %Y-%m-%d %H:%M")
 			if not continuous:
 				print(
 					f"Market closed ({tz_name}). "
-					f"Next open in {hrs:.2f}h. "
+					f"Next open: {wake_txt} ({hrs:.2f}h). "
 					"Use --continuous to wait.",
 					flush=True,
 				)
 				return
-			chunk = min(
-				wait_s, profile.schedule.off_hours_check_sec
-			)
-			print(
-				f"[sleep] Closed ({tz_name}). "
-				f"Open in {hrs:.2f}h; sleep {chunk:.0f}s",
-				flush=True,
-			)
-			time.sleep(max(1.0, chunk))
+			if not sleeping:
+				print(
+					f"[sleep] Closed ({tz_name}). "
+					f"Zero API calls until {wake_txt} "
+					f"({hrs:.2f}h).",
+					flush=True,
+				)
+				sleeping = True
+			cap = profile.schedule.off_hours_check_sec
+			sleep_s = min(wait_s, cap) if cap > 0 else wait_s
+			_STOP_EVENT.wait(timeout=max(1.0, sleep_s))
 			continue
+		if sleeping:
+			print("[wake] Market open — polling live.", flush=True)
+			sleeping = False
 		quote, _ = run_single_poll(profile, provider, state)
 		if quote is not None:
 			line = format_heartbeat(profile, quote, state)
@@ -234,4 +244,5 @@ def run_watch_loop(
 		polls += 1
 		if max_polls > 0 and polls >= max_polls:
 			return
-		time.sleep(max(1.0, profile.schedule.poll_interval_sec))
+		interval = max(1.0, profile.schedule.poll_interval_sec)
+		_STOP_EVENT.wait(timeout=interval)

@@ -92,10 +92,12 @@ def is_market_active(
 	local = exchange_now(cfg, now_utc)
 	if local.weekday() not in cfg.trading_days:
 		return False
+	if local.strftime("%Y-%m-%d") in cfg.holidays:
+		return False
 	start_min = parse_hhmm_minutes(cfg.open_time) - cfg.pre_open_minutes
 	end_min = parse_hhmm_minutes(cfg.close_time) + cfg.post_close_minutes
 	now_min = local.hour * 60 + local.minute
-	return start_min <= now_min <= end_min
+	return start_min <= now_min < end_min
 
 
 def seconds_until_open(
@@ -117,9 +119,11 @@ def seconds_until_open(
 	open_min = parse_hhmm_minutes(cfg.open_time) - cfg.pre_open_minutes
 	start_min = max(0, open_min)
 	start_h, start_m = divmod(start_min, 60)
-	for day_offset in range(0, 8):
+	for day_offset in range(0, 15):
 		day = local.date() + datetime.timedelta(days=day_offset)
 		if day.weekday() not in cfg.trading_days:
+			continue
+		if day.isoformat() in cfg.holidays:
 			continue
 		target = datetime.datetime(
 			day.year,
@@ -132,4 +136,4 @@ def seconds_until_open(
 		delta = (target - local).total_seconds()
 		if delta > 0:
 			return delta
-	return cfg.off_hours_check_sec
+	return max(60.0, cfg.off_hours_check_sec)
