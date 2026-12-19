@@ -1,11 +1,11 @@
 # Internal agent/planning and dev-only folders (not needed on Termux)
-agent/
-agents/
-tests/
+/agent/
+/agents/
+/tests/
 
-# Runtime state, logs, and local caches
-state/
-logs/
+# Runtime state, logs, and local caches (root only — keep indexify/state/)
+/state/
+/logs/
 *.log
 
 # Private local profiles & secrets (keep tokens/topics out of GitHub)
