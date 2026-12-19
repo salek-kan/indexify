@@ -1,0 +1,63 @@
+{
+  "profile_name": "global_cac40",
+  "symbol": "^FCHI",
+  "display_name": "CAC 40 Index",
+  "provider": "yahoo",
+  "fallback_providers": [],
+  "currency": "EUR",
+  "entry_price": 8000.0,
+  "reference_price": 8000.0,
+  "total_shares": 0,
+  "state_path": "state/global_cac40.json",
+  "gradient": [
+    {
+      "rung_id": "cac_r1",
+      "label": "CAC40 +1.5% Level",
+      "target_pct": 1.5
+    },
+    {
+      "rung_id": "cac_r2",
+      "label": "CAC40 +3.0% Level",
+      "target_pct": 3.0
+    }
+  ],
+  "fees": {
+    "buy_fee_pct": 0.0,
+    "sell_fee_pct": 0.0,
+    "vat_on_fees_pct": 0.0,
+    "capital_gains_tax_pct": 0.0
+  },
+  "trailing": {
+    "enabled": true,
+    "activation_price": 8250.0,
+    "warn_pullback_pct": 1.5,
+    "exit_pullback_pct": 3.0,
+    "runner_pct": 0.0
+  },
+  "risk": {
+    "float_shares": 0,
+    "daily_limit_pct": 0.0,
+    "breakeven_price": 7900.0,
+    "hard_stop_price": 7750.0
+  },
+  "schedule": {
+    "timezone": "Europe/Paris",
+    "utc_offset_hours": 1.0,
+    "open_time": "09:00",
+    "close_time": "17:30",
+    "pre_open_minutes": 5,
+    "post_close_minutes": 10,
+    "trading_days": [0, 1, 2, 3, 4],
+    "always_open": false,
+    "poll_interval_sec": 15.0,
+    "off_hours_check_sec": 60.0
+  },
+  "notify": {
+    "channels": ["console"],
+    "ntfy_url": "https://ntfy.sh",
+    "ntfy_topic": "",
+    "stall_timeout_sec": 300.0,
+    "max_consecutive_errors": 3,
+    "health_cooldown_sec": 300.0
+  }
+}

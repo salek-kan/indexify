@@ -1,0 +1,18 @@
+# EditorConfig for indexify — enforces tab=8 readability and PEP 8 compliance.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.py]
+indent_style = tab
+indent_size = 8
+tab_width = 8
+max_line_length = 79
+
+[*.{json,md,sh,yaml,yml}]
+indent_style = space
+indent_size = 2

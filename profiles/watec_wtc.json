@@ -1,0 +1,91 @@
+{
+  "profile_name": "watec_wtc",
+  "symbol": "MA0000012924",
+  "display_name": "WATEC S.A. (WTC)",
+  "provider": "medias24",
+  "fallback_providers": ["cse_proxy"],
+  "currency": "MAD",
+  "entry_price": 255.0,
+  "reference_price": 255.0,
+  "total_shares": 100,
+  "state_path": "state/watec_wtc.json",
+  "gradient": [
+    {
+      "rung_id": "rung_1_306",
+      "label": "Tranche 1 (+20% Day-1 Limit)",
+      "target_price": 306.0,
+      "sell_pct": 15.0,
+      "note": "Optional early lock-in or hold if ceiling stays sealed."
+    },
+    {
+      "rung_id": "rung_2_355",
+      "label": "Tranche 2 (Mid-Rally)",
+      "target_price": 355.0,
+      "sell_pct": 20.0,
+      "note": "Scale out into momentum ahead of core target zone."
+    },
+    {
+      "rung_id": "rung_3_395",
+      "label": "Tranche 3 (Core Target Low)",
+      "target_price": 395.0,
+      "sell_pct": 25.0,
+      "note": "Core exit zone (395-405 MAD) entered."
+    },
+    {
+      "rung_id": "rung_4_405",
+      "label": "Tranche 4 (Core Target High)",
+      "target_price": 405.0,
+      "sell_pct": 20.0,
+      "note": "Leave final 20% runner governed by trailing peak pullback."
+    }
+  ],
+  "fees": {
+    "buy_fee_pct": 0.90,
+    "sell_fee_pct": 0.90,
+    "vat_on_fees_pct": 10.0,
+    "capital_gains_tax_pct": 15.0
+  },
+  "trailing": {
+    "enabled": true,
+    "activation_price": 400.0,
+    "warn_pullback_pct": 3.0,
+    "exit_pullback_pct": 5.0,
+    "runner_shares": null,
+    "runner_pct": 20.0
+  },
+  "risk": {
+    "float_shares": 3069402,
+    "float_milestones_pct": [5.0, 10.0, 20.0, 35.0],
+    "daily_limit_pct": 20.0,
+    "ceiling_touch_tol_pct": 0.5,
+    "ceiling_break_drop_pct": 1.5,
+    "flipper_min_float_pct": 5.0,
+    "flipper_spike_shares": 50000,
+    "breakeven_price": 260.10,
+    "breakeven_warn_pct": 2.0,
+    "hard_stop_price": 245.0
+  },
+  "schedule": {
+    "timezone": "Africa/Casablanca",
+    "utc_offset_hours": 1.0,
+    "open_time": "09:00",
+    "close_time": "15:30",
+    "pre_open_minutes": 5,
+    "post_close_minutes": 10,
+    "trading_days": [0, 1, 2, 3, 4],
+    "always_open": false,
+    "poll_interval_sec": 10.0,
+    "off_hours_check_sec": 60.0
+  },
+  "notify": {
+    "channels": ["console"],
+    "ntfy_url": "https://ntfy.sh",
+    "ntfy_topic": "",
+    "ntfy_token": "",
+    "telegram_token": "",
+    "telegram_chat_id": "",
+    "stall_timeout_sec": 240.0,
+    "max_consecutive_errors": 3,
+    "health_cooldown_sec": 300.0
+  }
+}

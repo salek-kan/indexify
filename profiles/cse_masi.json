@@ -1,0 +1,66 @@
+{
+  "profile_name": "cse_masi",
+  "symbol": "MASI",
+  "display_name": "Casablanca MASI Index",
+  "provider": "medias24",
+  "fallback_providers": [],
+  "currency": "PTS",
+  "entry_price": 16120.0,
+  "reference_price": 16120.0,
+  "total_shares": 0,
+  "state_path": "state/cse_masi.json",
+  "gradient": [
+    {
+      "rung_id": "masi_up_1",
+      "label": "MASI +1% Checkpoint",
+      "target_pct": 1.0,
+      "note": "Broad CSE momentum positive."
+    },
+    {
+      "rung_id": "masi_up_2",
+      "label": "MASI +2% Checkpoint",
+      "target_pct": 2.0,
+      "note": "Strong broad market breakout."
+    }
+  ],
+  "fees": {
+    "buy_fee_pct": 0.0,
+    "sell_fee_pct": 0.0,
+    "vat_on_fees_pct": 0.0,
+    "capital_gains_tax_pct": 0.0
+  },
+  "trailing": {
+    "enabled": true,
+    "activation_price": 16500.0,
+    "warn_pullback_pct": 1.0,
+    "exit_pullback_pct": 2.0,
+    "runner_pct": 0.0
+  },
+  "risk": {
+    "float_shares": 0,
+    "daily_limit_pct": 0.0,
+    "breakeven_price": 15900.0,
+    "breakeven_warn_pct": 1.0,
+    "hard_stop_price": 15500.0
+  },
+  "schedule": {
+    "timezone": "Africa/Casablanca",
+    "utc_offset_hours": 1.0,
+    "open_time": "09:00",
+    "close_time": "15:30",
+    "pre_open_minutes": 5,
+    "post_close_minutes": 10,
+    "trading_days": [0, 1, 2, 3, 4],
+    "always_open": false,
+    "poll_interval_sec": 15.0,
+    "off_hours_check_sec": 60.0
+  },
+  "notify": {
+    "channels": ["console"],
+    "ntfy_url": "https://ntfy.sh",
+    "ntfy_topic": "",
+    "stall_timeout_sec": 300.0,
+    "max_consecutive_errors": 3,
+    "health_cooldown_sec": 300.0
+  }
+}

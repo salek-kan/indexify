@@ -1,0 +1,63 @@
+{
+  "profile_name": "global_sp500",
+  "symbol": "^GSPC",
+  "display_name": "S&P 500 Index",
+  "provider": "yahoo",
+  "fallback_providers": [],
+  "currency": "USD",
+  "entry_price": 7000.0,
+  "reference_price": 7000.0,
+  "total_shares": 0,
+  "state_path": "state/global_sp500.json",
+  "gradient": [
+    {
+      "rung_id": "spx_r1",
+      "label": "SPX +2% Level",
+      "target_pct": 2.0
+    },
+    {
+      "rung_id": "spx_r2",
+      "label": "SPX +4% Level",
+      "target_pct": 4.0
+    }
+  ],
+  "fees": {
+    "buy_fee_pct": 0.0,
+    "sell_fee_pct": 0.0,
+    "vat_on_fees_pct": 0.0,
+    "capital_gains_tax_pct": 0.0
+  },
+  "trailing": {
+    "enabled": true,
+    "activation_price": 7300.0,
+    "warn_pullback_pct": 1.5,
+    "exit_pullback_pct": 3.0,
+    "runner_pct": 0.0
+  },
+  "risk": {
+    "float_shares": 0,
+    "daily_limit_pct": 0.0,
+    "breakeven_price": 6900.0,
+    "hard_stop_price": 6700.0
+  },
+  "schedule": {
+    "timezone": "America/New_York",
+    "utc_offset_hours": -5.0,
+    "open_time": "09:30",
+    "close_time": "16:00",
+    "pre_open_minutes": 5,
+    "post_close_minutes": 10,
+    "trading_days": [0, 1, 2, 3, 4],
+    "always_open": false,
+    "poll_interval_sec": 15.0,
+    "off_hours_check_sec": 60.0
+  },
+  "notify": {
+    "channels": ["console"],
+    "ntfy_url": "https://ntfy.sh",
+    "ntfy_topic": "",
+    "stall_timeout_sec": 300.0,
+    "max_consecutive_errors": 3,
+    "health_cooldown_sec": 300.0
+  }
+}

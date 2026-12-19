@@ -1,0 +1,106 @@
+[
+  {
+    "status": "PRE_LISTING",
+    "price": null,
+    "quote_time": "2026-12-24 08:58:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 255.0,
+    "prev_close": 255.0,
+    "day_high": 255.0,
+    "volume": 12000,
+    "change_pct": 0.0,
+    "quote_time": "2026-12-24 09:00:05"
+  },
+  {
+    "status": "LIVE",
+    "price": 306.0,
+    "prev_close": 255.0,
+    "day_high": 306.0,
+    "volume": 85000,
+    "change_pct": 20.0,
+    "quote_time": "2026-12-24 09:04:10"
+  },
+  {
+    "status": "LIVE",
+    "price": 298.5,
+    "prev_close": 255.0,
+    "day_high": 306.0,
+    "volume": 190000,
+    "change_pct": 17.06,
+    "quote_time": "2026-12-24 09:15:20"
+  },
+  {
+    "status": "LIVE",
+    "price": 356.0,
+    "prev_close": 306.0,
+    "day_high": 356.0,
+    "volume": 340000,
+    "change_pct": 16.34,
+    "quote_time": "2026-12-25 10:10:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 396.5,
+    "prev_close": 356.0,
+    "day_high": 396.5,
+    "volume": 510000,
+    "change_pct": 11.38,
+    "quote_time": "2026-12-26 11:05:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 408.0,
+    "prev_close": 356.0,
+    "day_high": 408.0,
+    "volume": 650000,
+    "change_pct": 14.61,
+    "quote_time": "2026-12-26 11:30:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 430.0,
+    "prev_close": 356.0,
+    "day_high": 430.0,
+    "volume": 780000,
+    "change_pct": 20.79,
+    "quote_time": "2026-12-26 13:00:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 415.0,
+    "prev_close": 356.0,
+    "day_high": 430.0,
+    "volume": 860000,
+    "change_pct": 16.57,
+    "quote_time": "2026-12-26 13:20:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 407.0,
+    "prev_close": 356.0,
+    "day_high": 430.0,
+    "volume": 950000,
+    "change_pct": 14.33,
+    "quote_time": "2026-12-26 13:45:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 260.0,
+    "prev_close": 356.0,
+    "day_high": 430.0,
+    "volume": 1200000,
+    "change_pct": -26.97,
+    "quote_time": "2026-12-26 15:00:00"
+  },
+  {
+    "status": "LIVE",
+    "price": 244.0,
+    "prev_close": 356.0,
+    "day_high": 430.0,
+    "volume": 1450000,
+    "change_pct": -31.46,
+    "quote_time": "2026-12-26 15:15:00"
+  }
+]

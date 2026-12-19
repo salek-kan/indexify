@@ -1,0 +1,67 @@
+{
+  "profile_name": "cse_iam",
+  "symbol": "MA0000011488",
+  "display_name": "Maroc Telecom (IAM)",
+  "provider": "medias24",
+  "fallback_providers": ["cse_proxy"],
+  "currency": "MAD",
+  "entry_price": 86.0,
+  "reference_price": 86.0,
+  "total_shares": 50,
+  "state_path": "state/cse_iam.json",
+  "gradient": [
+    {
+      "rung_id": "iam_r1",
+      "label": "IAM +3% Target",
+      "target_pct": 3.0,
+      "sell_pct": 50.0,
+      "note": "Live CSE ISIN test rung."
+    },
+    {
+      "rung_id": "iam_r2",
+      "label": "IAM +6% Target",
+      "target_pct": 6.0,
+      "sell_pct": 50.0
+    }
+  ],
+  "fees": {
+    "buy_fee_pct": 0.90,
+    "sell_fee_pct": 0.90,
+    "vat_on_fees_pct": 10.0,
+    "capital_gains_tax_pct": 15.0
+  },
+  "trailing": {
+    "enabled": true,
+    "activation_price": 92.0,
+    "warn_pullback_pct": 2.0,
+    "exit_pullback_pct": 4.0,
+    "runner_pct": 20.0
+  },
+  "risk": {
+    "float_shares": 175819068,
+    "daily_limit_pct": 10.0,
+    "breakeven_price": null,
+    "breakeven_warn_pct": 1.5,
+    "hard_stop_price": 80.0
+  },
+  "schedule": {
+    "timezone": "Africa/Casablanca",
+    "utc_offset_hours": 1.0,
+    "open_time": "09:00",
+    "close_time": "15:30",
+    "pre_open_minutes": 5,
+    "post_close_minutes": 10,
+    "trading_days": [0, 1, 2, 3, 4],
+    "always_open": false,
+    "poll_interval_sec": 15.0,
+    "off_hours_check_sec": 60.0
+  },
+  "notify": {
+    "channels": ["console"],
+    "ntfy_url": "https://ntfy.sh",
+    "ntfy_topic": "",
+    "stall_timeout_sec": 300.0,
+    "max_consecutive_errors": 3,
+    "health_cooldown_sec": 300.0
+  }
+}
